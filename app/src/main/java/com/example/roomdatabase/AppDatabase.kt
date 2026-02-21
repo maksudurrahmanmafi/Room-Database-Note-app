@@ -16,7 +16,7 @@ abstract class AppDatabase:RoomDatabase() {
                 INSTANCE = Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
-                    "note-db"
+                    "note_db"
                 ).allowMainThreadQueries().build()
             }
             return INSTANCE!!

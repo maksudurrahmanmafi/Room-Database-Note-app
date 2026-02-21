@@ -1,14 +1,14 @@
 package com.example.roomdatabase
 
-import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.lifecycle.LiveData
 import androidx.recyclerview.widget.RecyclerView
 import com.example.roomdatabase.databinding.NoteBinding
 
-class NoteAdapter(private val list:List<Note>,
-    private val onEdit:(Note)->Unit,
-    private val onDelete:(Note)->Unit
+class NoteAdapter(private var list: List<Note>,
+                  private val onEdit:(Note)->Unit,
+                  private val onDelete:(Note)->Unit
 
 ):RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
     inner class NoteViewHolder(val binding: NoteBinding):RecyclerView.ViewHolder(binding.root)
@@ -37,7 +37,10 @@ class NoteAdapter(private val list:List<Note>,
 
     }
 
-    override fun getItemCount(): Int {
-        return list.size
+    override fun getItemCount(): Int =list.size
+
+    fun updateList(newList: List<Note>) {
+        list = newList
+        notifyDataSetChanged()
     }
 }
