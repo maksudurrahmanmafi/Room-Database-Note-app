@@ -39,8 +39,10 @@ class Home : AppCompatActivity() {
     }
     private fun loadData() {
         db.noteDao().getallNotes().observe(this) { list ->
-            // ekhane 'list' ekhon List<Note>
+            binding.cntTv.text="Total Note : ${list.size}"
             adapter = NoteAdapter(
+                // ekhane 'list' ekhon List<Note>
+
                 list,
                 onEdit = { note ->
                     val intent = Intent(this, AddActivity::class.java)
@@ -52,7 +54,19 @@ class Home : AppCompatActivity() {
                     startActivity(intent)
                 },
                 onDelete = { note ->
-                    db.noteDao().delete(note)
+                    val builder =androidx.appcompat.app.AlertDialog.Builder(this)
+                    builder.setTitle("Delete Note")
+                    builder.setMessage("Are you sure you want to  delete the note ")
+                    builder.setPositiveButton("Yes"){ _, _->
+                        db.noteDao().delete(note)
+
+
+                    }
+                    builder.setNegativeButton("No"){dialog,_ ->
+                        dialog.dismiss()
+
+                    }
+                    builder.show()
                     // LiveData automatic update korbe, manually reload lagbe na
                 }
             )
